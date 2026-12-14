@@ -35,9 +35,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          cp jobs.json /tmp/jobs.json
+          git fetch origin main
+          git checkout -B main origin/main
+          cp /tmp/jobs.json jobs.json
           git add jobs.json
           if ! git diff --cached --quiet; then
             git commit -m "Aggiorna offerte di lavoro"
-            git pull --rebase origin main
-            git push
+            git push origin main
           fi
