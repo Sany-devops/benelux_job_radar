@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Benelux Job Radar</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --badge-bg: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    input[type="search"], select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="search"] {
+      flex: 1 1 260px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      background: #f9fafb;
+    }
+
+    .pill.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #f3f4f6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .source-badge {
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: var(--badge-bg);
+      color: #374151;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .score-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .score-high {
+      background: var(--green-bg);
+      color: var(--green-text);
+    }
+
+    .score-mid {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+    }
+
+    .job-title {
+      margin: 8px 0 4px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .job-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .job-reason {
+      margin: 10px 0 0;
+      font-size: 0.88rem;
+      color: #374151;
+      background: #f9fafb;
+      padding: 10px;
+      border-radius: 8px;
+      border-left: 3px solid #d1d5db;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      flex: 1 1 auto;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.86rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-action {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #374151;
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-action:hover {
+      background: #f3f4f6;
+    }
+
+    .btn-action.applied-active {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border-color: #bbf7d0;
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Benelux Job Radar</h1>
+        <p class="subtitle">Offerte filtrate sul tuo profilo — link diretti e fonti verificate</p>
+      </div>
+      <div class="meta-bar">
+        <span id="updatedAt">Caricamento...</span>
+        <button class="btn-secondary" id="exportCsvBtn" title="Scarica le candidature tracciate per Excel">Esporta CSV</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="controls-row">
+        <input type="search" id="searchInput" placeholder="Cerca per ruolo, azienda, città o fonte (es. Amsterdam, FinOps, Adyen)..." />
+        <select id="minScoreSelect" aria-label="Punteggio minimo">
+          <option value="0">Tutti i punteggi</option>
+          <option value="70">Match 70+</option>
+          <option value="80">Match 80+</option>
+          <option value="90">Match 90+</option>
+        </select>
+      </div>
+
+      <div class="controls-row" style="justify-content: space-between;">
+        <div class="pills" id="countryPills">
+          <button class="pill active" data-country="ALL">Tutti i Paesi</button>
+          <button class="pill" data-country="NL">Olanda (NL)</button>
+          <button class="pill" data-country="BE">Belgio (BE)</button>
+          <button class="pill" data-country="LU">Lussemburgo (LU)</button>
+          <button class="pill" data-country="EU">Remote / EU</button>
+        </div>
+
+        <div class="pills" id="statusPills">
+          <button class="pill active" data-status="new">Da valutare (<span id="countNew">0</span>)</button>
+          <button class="pill" data-status="applied">Inviate (<span id="countApplied">0</span>)</button>
+          <button class="pill" data-status="hidden">Nascoste (<span id="countHidden">0</span>)</button>
+        </div>
+      </div>
+    </section>
+
+    <main id="jobsContainer" class="grid"></main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "benelux_radar_status_v1";
+    let allJobs = [];
+    let selectedCountry = "ALL";
+    let selectedStatus = "new";
+
+    function loadStatuses() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveStatuses(map) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+
+    function setJobStatus(id, status) {
+      const map = loadStatuses();
+      if (!status) {
+        delete map[id];
+      } else {
+        map[id] = status;
+      }
+      saveStatuses(map);
+      render();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateCounters(statusMap) {
+      let cNew = 0, cApplied = 0, cHidden = 0;
+      for (const job of allJobs) {
+        const st = statusMap[job.id] || "new";
+        if (st === "applied") cApplied++;
+        else if (st === "hidden") cHidden++;
+        else cNew++;
+      }
+      document.getElementById("countNew").textContent = cNew;
+      document.getElementById("countApplied").textContent = cApplied;
+      document.getElementById("countHidden").textContent = cHidden;
+    }
+
+    function render() {
+      const container = document.getElementById("jobsContainer");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const minScore = Number(document.getElementById("minScoreSelect").value);
+      const statusMap = loadStatuses();
+
+      updateCounters(statusMap);
+
+      const filtered = allJobs.filter(job => {
+        const st = statusMap[job.id] || "new";
+        if (st !== selectedStatus) return false;
+        if (selectedCountry !== "ALL" && job.country !== selectedCountry) return false;
+        if (job.score < minScore) return false;
+        if (query) {
+          const hay = `${job.title} ${job.company} ${job.location} ${job.source} ${job.reason}`.toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.className = "";
+        container.innerHTML = `<div class="empty-state">Nessuna offerta trovata con i filtri attuali.</div>`;
+        return;
+      }
+
+      container.className = "grid";
+      container.innerHTML = filtered.map(job => {
+        const st = statusMap[job.id] || "new";
+        const scoreClass = job.score >= 80 ? "score-high" : "score-mid";
+        const appliedBtn = st === "applied"
+          ? `<button class="btn-action applied-active" onclick="setJobStatus('${job.id}', null)">Inviata ✓</button>`
+          : `<button class="btn-action" onclick="setJobStatus('${job.id}', 'applied')">Segna inviata</button>`;
+        const hideBtn = st === "hidden"
+          ? `<button class="btn-action" onclick="setJobStatus('${job.id}', null)">Ripristina</button>`
+          : `<button class="btn-action" onclick="setJobStatus('${job.id}', 'hidden')">Nascondi</button>`;
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <span class="source-badge">${escapeHtml(job.source)}</span>
+                <span class="score-badge ${scoreClass}">Match ${job.score}%</span>
+              </div>
+              <h2 class="job-title">${escapeHtml(job.title)}</h2>
+              <div class="job-meta"><strong>${escapeHtml(job.company)}</strong> · ${escapeHtml(job.location)} (${escapeHtml(job.country)})</div>
+              <p class="job-reason">${escapeHtml(job.reason)}</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn-primary" href="${escapeHtml(job.url)}" target="_blank" rel="noopener noreferrer">Apri annuncio ↗</a>
+              ${appliedBtn}
+              ${hideBtn}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("countryPills").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll("#countryPills .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      selectedCountry = btn.dataset.country;
+      render();
+    });
+
+    document.getElementById("statusPills").addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      document.querySelectorAll("#statusPills .pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      selectedStatus = btn.dataset.status;
+      render();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", render);
+    document.getElementById("minScoreSelect").addEventListener("change", render);
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const statusMap = loadStatuses();
+      const rows = [["Stato", "Titolo", "Azienda", "Localita", "Paese", "Score", "Fonte", "URL"]];
+      for (const j of allJobs) {
+        const st = statusMap[j.id] || "da_valutare";
+        if (st === "hidden") continue;
+        rows.push([st, j.title, j.company, j.location, j.country, j.score, j.source, j.url]);
+      }
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "benelux_jobs.csv";
+      link.click();
+    });
+
+    fetch(`jobs.json?v=${Date.now()}`)
+      .then(res => res.json())
+      .then(data => {
+        allJobs = data.jobs || [];
+        document.getElementById("updatedAt").textContent = `Aggiornato: ${data.updated_at || "N/D"} (${allJobs.length} offerte)`;
+        render();
+      })
+      .catch(() => {
+        document.getElementById("jobsContainer").innerHTML = `<div class="empty-state">Impossibile caricare jobs.json. Verifica che il workflow abbia generato il file.</div>`;
+      });
+  </script>
+</body>
+</html>
