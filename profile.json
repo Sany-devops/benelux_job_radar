@@ -1,0 +1,30 @@
+{
+  "keywords": [
+    "Strategy Analyst",
+    "Business Analyst",
+    "Operations Analyst",
+    "IT Governance",
+    "Digital Transformation",
+    "Product Operations",
+    "FinOps Analyst",
+    "Pricing Analyst",
+    "Process Analyst"
+  ],
+  "locations": [
+    "Netherlands",
+    "Amsterdam",
+    "Utrecht",
+    "Eindhoven",
+    "Rotterdam",
+    "The Hague",
+    "Brussels",
+    "Antwerp",
+    "Luxembourg"
+  ],
+  "candidate_summary": "MSc in Engineering and Management (taught in English). Experience in IT strategy, FinOps cloud budgeting, test environment governance (ITIL/Agile), UAT, B2B pricing and financial modeling. Tools: Excel (Pivot, XLOOKUP), SQL, Python, Jira, Confluence, Power BI. Languages: English (C2/bilingual), Italian (native), Spanish (conversational).",
+  "hard_exclusions": [
+    "Requires native or C1/C2 fluent Dutch",
+    "Requires native or fluent French",
+    "Senior or Director roles requiring more than 5 years of experience"
+  ]
+}
