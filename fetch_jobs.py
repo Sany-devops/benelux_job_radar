@@ -4,42 +4,58 @@ import json
 import time
 import html
 import hashlib
+from collections import defaultdict
 from datetime import datetime, timezone
 import requests
 from google import genai
 from google.genai import types
 
-# Cambia in True dopo aver verificato che il primo test funziona (usa solo 2 chiamate/giorno: NL e BE)
-ENABLE_ADZUNA = False
+# Attivo: usa solo 2 chiamate al giorno (1 per NL e 1 per BE)
+ENABLE_ADZUNA = True
 
-# Parole chiave per pre-filtrare i ruoli prima di mandarli a Gemini
+# Parole chiave per ruoli target
 ROLE_HINTS = [
     "analyst", "strategy", "operations", "ops", "governance",
-    "transformation", "product", "finops", "pricing", "process",
-    "business", "consultant", "project", "program", "risk", "data"
+    "transformation", "product operations", "finops", "pricing",
+    "process", "business", "consultant", "project", "program",
+    "pmo", "specialist", "associate", "coordinator", "trainee", "graduate"
 ]
 
-# Parole chiave geografiche per Benelux / Europa
+# Parole bloccate a monte nel titolo (elimina posizioni senior/executive)
+SENIOR_BLOCKLIST = re.compile(
+    r"\b(head of|director|vp|vice president|chief|principal|staff|senior|sr|lead|team lead|group|executive|expert)\b",
+    re.IGNORECASE
+)
+
+# Località Benelux ammesse
 BENELUX_LOCATIONS = [
     "netherlands", "nederland", "amsterdam", "rotterdam", "utrecht",
-    "eindhoven", "hague", "den haag", "delft", "leiden", "groningen",
+    "eindhoven", "hague", "den haag", "delft", "leiden", "groningen", "haarlem", "tilburg", "breda",
     "belgium", "belgie", "belgië", "brussels", "bruxelles", "antwerp",
-    "antwerpen", "ghent", "gent", "leuven", "luxembourg", "remote", "europe", "emea"
+    "antwerpen", "ghent", "gent", "leuven", "luxembourg"
 ]
 
-# Aziende tech/fintech/scale-up in NL e Benelux con feed pubblici
+# Località extra-Benelux / USA da escludere sempre
+EXCLUDED_LOCATIONS = [
+    "united states", "usa", "u.s.", "us-", "remote - us", "remote (us)",
+    "north america", "americas", "canada", "toronto", "vancouver",
+    "new york", "san francisco", "austin", "seattle", "boston", "chicago", "los angeles",
+    "united kingdom", "uk", "london", "manchester", "dublin", "ireland",
+    "india", "bengaluru", "bangalore", "singapore", "australia", "sydney", "brazil", "tokyo"
+]
+
 GREENHOUSE_COMPANIES = [
     "adyen", "mollie", "picnic", "catawiki", "miro", "elastic",
-    "backbase", "bunq", "uber", "collibra", "stripe", "wise",
-    "channable", "fourthline", "ohpen", "datadog"
+    "backbase", "bunq", "collibra", "channable", "fourthline",
+    "ohpen", "bird", "lightspeed", "deliveroo", "framer"
 ]
 
 LEVER_COMPANIES = [
-    "sendcloud", "bynder", "testgorilla", "remote", "deel"
+    "sendcloud", "bynder", "testgorilla", "temper", "floryn", "otrium", "payconiq"
 ]
 
 ASHBY_COMPANIES = [
-    "linear", "notion", "posthog", "synthesia", "mistral"
+    "posthog", "synthesia", "linear", "deel", "remote"
 ]
 
 
@@ -49,7 +65,7 @@ def clean_html(raw_text: str) -> str:
     text = html.unescape(raw_text)
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"\s+", " ", text).strip()
-    return text[:2500]
+    return text[:2200]
 
 
 def make_id(title: str, company: str, url: str) -> str:
@@ -57,16 +73,37 @@ def make_id(title: str, company: str, url: str) -> str:
     return hashlib.md5(key.encode("utf-8")).hexdigest()[:12]
 
 
-def is_relevant_role(title: str) -> bool:
+def is_valid_role(title: str) -> bool:
     t = title.lower()
+    if SENIOR_BLOCKLIST.search(t):
+        return False
+    if "manager" in t and not any(k in t for k in ["junior", "associate", "assistant", "trainee", "graduate"]):
+        return False
     return any(hint in t for hint in ROLE_HINTS)
 
 
-def is_benelux_location(location: str) -> bool:
+def is_valid_location(location: str) -> bool:
     if not location:
         return False
     loc = location.lower()
-    return any(place in loc for place in BENELUX_LOCATIONS)
+    if any(bad in loc for bad in EXCLUDED_LOCATIONS):
+        return False
+    if any(place in loc for place in BENELUX_LOCATIONS):
+        return True
+    if "remote" in loc and any(eu in loc for eu in ["europe", "emea", "eu"]):
+        return True
+    return False
+
+
+def detect_country(location: str) -> str:
+    loc = (location or "").lower()
+    if any(k in loc for k in ["belgium", "belgie", "belgië", "brussels", "bruxelles", "antwerp", "antwerpen", "ghent", "gent", "leuven"]):
+        return "BE"
+    if "luxembourg" in loc:
+        return "LU"
+    if any(k in loc for k in ["netherlands", "nederland", "amsterdam", "rotterdam", "utrecht", "eindhoven", "hague", "den haag", "delft", "leiden", "groningen", "haarlem", "tilburg", "breda"]):
+        return "NL"
+    return "EU"
 
 
 def fetch_greenhouse() -> list[dict]:
@@ -77,15 +114,15 @@ def fetch_greenhouse() -> list[dict]:
             r = requests.get(url, timeout=15)
             if r.status_code != 200:
                 continue
-            data = r.json().get("jobs", [])
-            for item in data:
+            for item in r.json().get("jobs", []):
                 title = item.get("title", "")
                 loc = (item.get("location") or {}).get("name", "")
-                if is_relevant_role(title) and is_benelux_location(loc):
+                if is_valid_role(title) and is_valid_location(loc):
                     jobs.append({
                         "title": title,
                         "company": board.capitalize(),
                         "location": loc,
+                        "country": detect_country(loc),
                         "source": f"Greenhouse ({board.capitalize()})",
                         "url": item.get("absolute_url", ""),
                         "description": clean_html(item.get("content", ""))
@@ -106,11 +143,12 @@ def fetch_lever() -> list[dict]:
             for item in r.json():
                 title = item.get("text", "")
                 loc = (item.get("categories") or {}).get("location", "")
-                if is_relevant_role(title) and is_benelux_location(loc):
+                if is_valid_role(title) and is_valid_location(loc):
                     jobs.append({
                         "title": title,
                         "company": company.capitalize(),
                         "location": loc,
+                        "country": detect_country(loc),
                         "source": f"Lever ({company.capitalize()})",
                         "url": item.get("hostedUrl", ""),
                         "description": clean_html(item.get("descriptionPlain", ""))
@@ -131,11 +169,12 @@ def fetch_ashby() -> list[dict]:
             for item in r.json().get("jobs", []):
                 title = item.get("title", "")
                 loc = item.get("location", "")
-                if is_relevant_role(title) and is_benelux_location(loc):
+                if is_valid_role(title) and is_valid_location(loc):
                     jobs.append({
                         "title": title,
                         "company": company.capitalize(),
                         "location": loc,
+                        "country": detect_country(loc),
                         "source": f"Ashby ({company.capitalize()})",
                         "url": item.get("jobUrl", ""),
                         "description": clean_html(item.get("descriptionPlain", ""))
@@ -153,11 +192,12 @@ def fetch_arbeitnow() -> list[dict]:
             for item in r.json().get("data", []):
                 title = item.get("title", "")
                 loc = item.get("location", "")
-                if is_relevant_role(title) and is_benelux_location(loc):
+                if is_valid_role(title) and is_valid_location(loc):
                     jobs.append({
                         "title": title,
                         "company": item.get("company_name", "Unknown"),
                         "location": loc,
+                        "country": detect_country(loc),
                         "source": "Arbeitnow",
                         "url": item.get("url", ""),
                         "description": clean_html(item.get("description", ""))
@@ -177,35 +217,38 @@ def fetch_jooble() -> list[dict]:
     endpoint = f"https://jooble.org/api/{api_key}"
     query_str = "Strategy Analyst OR Business Analyst OR Operations Analyst OR FinOps OR Governance"
 
-    for country in ["Netherlands", "Belgium", "Luxembourg"]:
+    for country_name, code in [("Netherlands", "NL"), ("Belgium", "BE"), ("Luxembourg", "LU")]:
         try:
-            payload = {"keywords": query_str, "location": country}
+            payload = {"keywords": query_str, "location": country_name}
             r = requests.post(endpoint, json=payload, timeout=20)
             if r.status_code != 200:
-                print(f"[Jooble {country}] Status {r.status_code}")
+                print(f"[Jooble {country_name}] Status {r.status_code}")
                 continue
             for item in r.json().get("jobs", []):
-                title = item.get("title", "")
-                if not is_relevant_role(title):
+                title = clean_html(item.get("title", ""))
+                loc = item.get("location", country_name)
+                if not is_valid_role(title):
+                    continue
+                if any(bad in loc.lower() for bad in EXCLUDED_LOCATIONS):
                     continue
                 origin = item.get("source", "")
                 source_label = f"Jooble ({origin})" if origin else "Jooble"
                 jobs.append({
-                    "title": clean_html(title),
+                    "title": title,
                     "company": item.get("company", "Azienda riservata"),
-                    "location": item.get("location", country),
+                    "location": loc,
+                    "country": code,
                     "source": source_label,
                     "url": item.get("link", ""),
                     "description": clean_html(item.get("snippet", ""))
                 })
         except Exception as e:
-            print(f"[Jooble {country}] Errore: {e}")
+            print(f"[Jooble {country_name}] Errore: {e}")
     return jobs
 
 
 def fetch_adzuna() -> list[dict]:
     if not ENABLE_ADZUNA:
-        print("[Adzuna] Disattivato per test (ENABLE_ADZUNA=False).")
         return []
 
     app_id = os.environ.get("ADZUNA_APP_ID", "").strip()
@@ -231,15 +274,16 @@ def fetch_adzuna() -> list[dict]:
                 print(f"[Adzuna {country_code}] Status {r.status_code}")
                 continue
             for item in r.json().get("results", []):
-                title = item.get("title", "")
-                if not is_relevant_role(title):
+                title = clean_html(item.get("title", ""))
+                if not is_valid_role(title):
                     continue
                 company = (item.get("company") or {}).get("display_name", "Unknown")
                 loc = (item.get("location") or {}).get("display_name", country_name)
                 jobs.append({
-                    "title": clean_html(title),
+                    "title": title,
                     "company": company,
                     "location": loc,
+                    "country": country_code.upper(),
                     "source": f"Adzuna ({country_code.upper()})",
                     "url": item.get("redirect_url", ""),
                     "description": clean_html(item.get("description", ""))
@@ -249,29 +293,53 @@ def fetch_adzuna() -> list[dict]:
     return jobs
 
 
-def deduplicate(raw_jobs: list[dict]) -> list[dict]:
+def deduplicate_and_balance(raw_jobs: list[dict], target_pool: int = 220, max_per_company: int = 8) -> list[dict]:
     seen = set()
-    unique = []
+    company_counts = defaultdict(int)
+    by_source = defaultdict(list)
+
     for job in raw_jobs:
         if not job.get("url"):
             continue
         norm_key = re.sub(r"[^a-z0-9]", "", f"{job['title'].lower()}{job['company'].lower()}")
         if norm_key in seen:
             continue
+        comp_key = re.sub(r"[^a-z0-9]", "", job["company"].lower()) or "unknown"
+        if company_counts[comp_key] >= max_per_company:
+            continue
+
         seen.add(norm_key)
+        company_counts[comp_key] += 1
         job["id"] = make_id(job["title"], job["company"], job["url"])
-        unique.append(job)
-    return unique
+        by_source[job["source"]].append(job)
+
+    # Distribuisce le offerte a rotazione tra tutte le fonti
+    balanced = []
+    sources = list(by_source.keys())
+    idx = 0
+    while len(balanced) < target_pool and sources:
+        active_sources = []
+        for src in sources:
+            if idx < len(by_source[src]):
+                balanced.append(by_source[src][idx])
+                active_sources.append(src)
+                if len(balanced) >= target_pool:
+                    break
+        sources = active_sources
+        idx += 1
+
+    return balanced
 
 
 def score_with_gemini(jobs: list[dict], profile: dict) -> list[dict]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not jobs:
+        print("[Gemini] Chiave API assente o nessun annuncio da valutare.")
         return jobs
 
     client = genai.Client(api_key=api_key)
     scored_jobs = []
-    batch_size = 15
+    batch_size = 20
 
     for i in range(0, len(jobs), batch_size):
         batch = jobs[i:i + batch_size]
@@ -281,13 +349,13 @@ def score_with_gemini(jobs: list[dict], profile: dict) -> list[dict]:
                 "title": j["title"],
                 "company": j["company"],
                 "location": j["location"],
-                "description": j["description"][:900]
+                "description": j["description"][:800]
             }
             for idx, j in enumerate(batch)
         ]
 
         prompt = f"""
-You are a career matching assistant. Evaluate these job postings against the candidate profile.
+You are a career matching assistant. Evaluate these junior/mid-level job postings against the candidate profile (0-3 years of experience).
 
 CANDIDATE SUMMARY:
 {profile['candidate_summary']}
@@ -304,58 +372,64 @@ Return a JSON list with one object per job using this exact schema:
     "index": 0,
     "keep": true,
     "score": 85,
-    "country": "NL",
-    "reason": "Short 1-sentence reason in Italian explaining why it fits or why it was excluded"
+    "reason": "Breve frase in italiano (max 15 parole) sul perché il ruolo è adatto al profilo."
   }}
 ]
-Use country codes: "NL" (Netherlands), "BE" (Belgium), "LU" (Luxembourg), or "EU" (Remote/Other).
-Set keep=false if the job requires fluent Dutch or French, is overly senior (>5 years), or is unrelated to business/strategy/operations/tech analysis.
+Set keep=false if the role requires fluent Dutch or French, requires >4 years of experience, is located outside Europe/Benelux, or is unrelated to business/strategy/operations/tech/finance analysis.
 """
-        try:
-            response = client.models.generate_content(
-                model="gemini-2.5-flash",
-                contents=prompt,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    temperature=0.1
+        success = False
+        last_error = ""
+        for attempt in range(2):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        temperature=0.1
+                    )
                 )
-            )
-            results = json.loads(response.text)
-            res_map = {r["index"]: r for r in results if isinstance(r, dict) and "index" in r}
+                results = json.loads(response.text)
+                res_map = {r["index"]: r for r in results if isinstance(r, dict) and "index" in r}
 
-            for idx, job in enumerate(batch):
-                verdict = res_map.get(idx)
-                if verdict and verdict.get("keep") and verdict.get("score", 0) >= 60:
-                    scored_jobs.append({
-                        "id": job["id"],
-                        "title": job["title"],
-                        "company": job["company"],
-                        "location": job["location"],
-                        "country": verdict.get("country", "NL"),
-                        "source": job["source"],
-                        "url": job["url"],
-                        "score": int(verdict.get("score", 70)),
-                        "reason": verdict.get("reason", "")
-                    })
-        except Exception as e:
-            print(f"[Gemini batch {i}] Errore: {e}")
-            # Fallback: conserva comunque gli annunci se un batch fallisce
+                for idx, job in enumerate(batch):
+                    verdict = res_map.get(idx)
+                    if verdict and verdict.get("keep") and verdict.get("score", 0) >= 60:
+                        scored_jobs.append({
+                            "id": job["id"],
+                            "title": job["title"],
+                            "company": job["company"],
+                            "location": job["location"],
+                            "country": job["country"],
+                            "source": job["source"],
+                            "url": job["url"],
+                            "score": int(verdict.get("score", 70)),
+                            "reason": verdict.get("reason", "")
+                        })
+                success = True
+                break
+            except Exception as e:
+                last_error = str(e)
+                print(f"[Gemini batch {i} tentativo {attempt + 1}] Errore: {last_error}")
+                time.sleep(15)
+
+        if not success:
             for job in batch:
                 scored_jobs.append({
                     "id": job["id"],
                     "title": job["title"],
                     "company": job["company"],
                     "location": job["location"],
-                    "country": "NL",
+                    "country": job["country"],
                     "source": job["source"],
                     "url": job["url"],
                     "score": 65,
-                    "reason": "Da verificare manualmente."
+                    "reason": f"Pre-filtrato junior/mid (AI non disponibile: {last_error[:45]})"
                 })
-        time.sleep(2)
+        time.sleep(4)
 
     scored_jobs.sort(key=lambda x: x["score"], reverse=True)
-    return scored_jobs
+    return scored_jobs[:150]
 
 
 def main():
@@ -370,13 +444,12 @@ def main():
     raw_jobs.extend(fetch_jooble())
     raw_jobs.extend(fetch_adzuna())
 
-    print(f"Offerte grezze raccolte: {len(raw_jobs)}")
-    unique_jobs = deduplicate(raw_jobs)
-    print(f"Offerte uniche pre-filtrate: {len(unique_jobs)}")
+    print(f"Offerte junior/mid Benelux raccolte: {len(raw_jobs)}")
+    balanced_jobs = deduplicate_and_balance(raw_jobs, target_pool=220, max_per_company=8)
+    print(f"Offerte bilanciate inviate a Gemini: {len(balanced_jobs)}")
 
-    # Limita a max 90 offerte per esecuzione per restare comodamente nel piano gratuito Gemini
-    final_jobs = score_with_gemini(unique_jobs[:90], profile)
-    print(f"Offerte compatibili selezionate: {len(final_jobs)}")
+    final_jobs = score_with_gemini(balanced_jobs, profile)
+    print(f"Offerte finali salvate (max 150): {len(final_jobs)}")
 
     output = {
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
