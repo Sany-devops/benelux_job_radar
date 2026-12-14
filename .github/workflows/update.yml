@@ -1,0 +1,40 @@
+name: Aggiorna Offerte Benelux
+
+on:
+  schedule:
+    - cron: '30 6 * * *' # Esecuzione automatica ogni mattina alle 07:30 (ora italiana)
+  workflow_dispatch:     # Permette di avviare lo script manualmente con un clic
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-and-score:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Scarica i file del repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Installa librerie necessarie
+        run: pip install requests google-genai
+
+      - name: Esegui raccolta e filtro offerte
+        env:
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          JOOBLE_API_KEY: ${{ secrets.JOOBLE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python fetch_jobs.py
+
+      - name: Salva jobs.json nel repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add jobs.json
+          git commit -m "Aggiorna offerte di lavoro" || exit 0
+          git push
