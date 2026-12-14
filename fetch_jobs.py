@@ -13,12 +13,12 @@ from google.genai import types
 # Attivo: usa solo 2 chiamate al giorno (1 per NL e 1 per BE)
 ENABLE_ADZUNA = True
 
-# Parole chiave per ruoli target
+# Parole chiave per ruoli target (entry / junior / associate / mid-level)
 ROLE_HINTS = [
-    "analyst", "strategy", "operations", "ops", "governance",
+    "analyst", "strategy", "strategist", "operations", "ops", "governance",
     "transformation", "product operations", "finops", "pricing",
     "process", "business", "consultant", "project", "program",
-    "pmo", "specialist", "associate", "coordinator", "trainee", "graduate"
+    "pmo", "specialist", "associate", "coordinator", "trainee", "graduate", "planner"
 ]
 
 # Parole bloccate a monte nel titolo (elimina posizioni senior/executive)
@@ -30,9 +30,9 @@ SENIOR_BLOCKLIST = re.compile(
 # Località Benelux ammesse
 BENELUX_LOCATIONS = [
     "netherlands", "nederland", "amsterdam", "rotterdam", "utrecht",
-    "eindhoven", "hague", "den haag", "delft", "leiden", "groningen", "haarlem", "tilburg", "breda",
+    "eindhoven", "hague", "den haag", "delft", "leiden", "groningen", "haarlem", "tilburg", "breda", "almere",
     "belgium", "belgie", "belgië", "brussels", "bruxelles", "antwerp",
-    "antwerpen", "ghent", "gent", "leuven", "luxembourg"
+    "antwerpen", "ghent", "gent", "leuven", "mechelen", "luxembourg"
 ]
 
 # Località extra-Benelux / USA da escludere sempre
@@ -47,15 +47,33 @@ EXCLUDED_LOCATIONS = [
 GREENHOUSE_COMPANIES = [
     "adyen", "mollie", "picnic", "catawiki", "miro", "elastic",
     "backbase", "bunq", "collibra", "channable", "fourthline",
-    "ohpen", "bird", "lightspeed", "deliveroo", "framer"
+    "ohpen", "bird", "lightspeed", "deliveroo", "framer",
+    "booking", "justeattakeaway", "tiqets", "studocu", "weaviate", "datadog"
 ]
 
 LEVER_COMPANIES = [
-    "sendcloud", "bynder", "testgorilla", "temper", "floryn", "otrium", "payconiq"
+    "sendcloud", "bynder", "testgorilla", "temper", "floryn",
+    "otrium", "payconiq", "bitvavo", "swapfiets", "helloprint",
+    "personio", "pleo", "spendesk", "klarna"
 ]
 
 ASHBY_COMPANIES = [
-    "posthog", "synthesia", "linear", "deel", "remote"
+    "posthog", "synthesia", "linear", "deel", "remote",
+    "vanta", "clay", "attio", "lovable", "huggingface"
+]
+
+# Startup e scale-up olandesi/Benelux su Recruitee
+RECRUITEE_COMPANIES = [
+    "homerun", "lepaya", "equalture", "storyteq", "trengo",
+    "channelengine", "productpine", "dyflexis", "roamler", "shypple",
+    "quatt", "tibber", "polarsteps", "parkbee", "mywheels",
+    "snappcar", "housinganywhere", "buienradar", "impraise", "zerocopy"
+]
+
+# Grandi aziende tech e corporate NL/Benelux su SmartRecruiters
+SMARTRECRUITERS_COMPANIES = [
+    "bol", "coolblue", "ing", "abnamro", "rabobank", "philips",
+    "asml", "heineken", "tomtom", "exact", "visma", "klm"
 ]
 
 
@@ -97,11 +115,11 @@ def is_valid_location(location: str) -> bool:
 
 def detect_country(location: str) -> str:
     loc = (location or "").lower()
-    if any(k in loc for k in ["belgium", "belgie", "belgië", "brussels", "bruxelles", "antwerp", "antwerpen", "ghent", "gent", "leuven"]):
+    if any(k in loc for k in ["belgium", "belgie", "belgië", "brussels", "bruxelles", "antwerp", "antwerpen", "ghent", "gent", "leuven", "mechelen"]):
         return "BE"
     if "luxembourg" in loc:
         return "LU"
-    if any(k in loc for k in ["netherlands", "nederland", "amsterdam", "rotterdam", "utrecht", "eindhoven", "hague", "den haag", "delft", "leiden", "groningen", "haarlem", "tilburg", "breda"]):
+    if any(k in loc for k in ["netherlands", "nederland", "amsterdam", "rotterdam", "utrecht", "eindhoven", "hague", "den haag", "delft", "leiden", "groningen", "haarlem", "tilburg", "breda", "almere"]):
         return "NL"
     return "EU"
 
@@ -111,7 +129,7 @@ def fetch_greenhouse() -> list[dict]:
     for board in GREENHOUSE_COMPANIES:
         url = f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true"
         try:
-            r = requests.get(url, timeout=15)
+            r = requests.get(url, timeout=12)
             if r.status_code != 200:
                 continue
             for item in r.json().get("jobs", []):
@@ -137,7 +155,7 @@ def fetch_lever() -> list[dict]:
     for company in LEVER_COMPANIES:
         url = f"https://api.lever.co/v0/postings/{company}?mode=json"
         try:
-            r = requests.get(url, timeout=15)
+            r = requests.get(url, timeout=12)
             if r.status_code != 200:
                 continue
             for item in r.json():
@@ -163,7 +181,7 @@ def fetch_ashby() -> list[dict]:
     for company in ASHBY_COMPANIES:
         url = f"https://api.ashbyhq.com/posting-api/job-board/{company}"
         try:
-            r = requests.get(url, timeout=15)
+            r = requests.get(url, timeout=12)
             if r.status_code != 200:
                 continue
             for item in r.json().get("jobs", []):
@@ -184,11 +202,71 @@ def fetch_ashby() -> list[dict]:
     return jobs
 
 
+def fetch_recruitee() -> list[dict]:
+    jobs = []
+    for company in RECRUITEE_COMPANIES:
+        url = f"https://{company}.recruitee.com/api/offers/"
+        try:
+            r = requests.get(url, timeout=12)
+            if r.status_code != 200:
+                continue
+            for item in r.json().get("offers", []):
+                title = item.get("title", "")
+                loc = item.get("location", "") or item.get("country", "")
+                if is_valid_role(title) and is_valid_location(loc):
+                    jobs.append({
+                        "title": title,
+                        "company": company.capitalize(),
+                        "location": loc,
+                        "country": detect_country(loc),
+                        "source": f"Recruitee ({company.capitalize()})",
+                        "url": item.get("careers_url", ""),
+                        "description": clean_html(item.get("description", ""))
+                    })
+        except Exception as e:
+            print(f"[Recruitee {company}] Errore: {e}")
+    return jobs
+
+
+def fetch_smartrecruiters() -> list[dict]:
+    jobs = []
+    country_map = {"nl": "Netherlands", "be": "Belgium", "lu": "Luxembourg"}
+    for company in SMARTRECRUITERS_COMPANIES:
+        url = f"https://api.smartrecruiters.com/v1/companies/{company}/postings?limit=100"
+        try:
+            r = requests.get(url, timeout=12)
+            if r.status_code != 200:
+                continue
+            for item in r.json().get("content", []):
+                title = item.get("name", "")
+                loc_obj = item.get("location") or {}
+                c_code = (loc_obj.get("country") or "").lower()
+                city = loc_obj.get("city", "")
+                country_full = country_map.get(c_code, c_code)
+                loc = f"{city}, {country_full}".strip(", ")
+                if is_valid_role(title) and is_valid_location(loc):
+                    job_id = item.get("id", "")
+                    jobs.append({
+                        "title": title,
+                        "company": company.upper() if len(company) <= 4 else company.capitalize(),
+                        "location": loc,
+                        "country": detect_country(loc),
+                        "source": f"SmartRecruiters ({company.capitalize()})",
+                        "url": f"https://jobs.smartrecruiters.com/{company}/{job_id}",
+                        "description": f"{title} at {company} in {loc}."
+                    })
+        except Exception as e:
+            print(f"[SmartRecruiters {company}] Errore: {e}")
+    return jobs
+
+
 def fetch_arbeitnow() -> list[dict]:
     jobs = []
-    try:
-        r = requests.get("https://www.arbeitnow.com/api/job-board-api", timeout=20)
-        if r.status_code == 200:
+    for page in [1, 2, 3]:
+        try:
+            r = requests.get(f"https://www.arbeitnow.com/api/job-board-api?page={page}", timeout=15)
+            if r.status_code != 200:
+                break
             for item in r.json().get("data", []):
                 title = item.get("title", "")
                 loc = item.get("location", "")
@@ -202,8 +280,76 @@ def fetch_arbeitnow() -> list[dict]:
                         "url": item.get("url", ""),
                         "description": clean_html(item.get("description", ""))
                     })
+        except Exception as e:
+            print(f"[Arbeitnow p.{page}] Errore: {e}")
+    return jobs
+
+
+def fetch_european_startup_apis() -> list[dict]:
+    jobs = []
+    # 1. Himalayas (startup & tech roles)
+    try:
+        r = requests.get("https://himalayas.app/jobs/api?limit=100", timeout=15)
+        if r.status_code == 200:
+            for item in r.json().get("jobs", []):
+                title = item.get("title", "")
+                restrictions = item.get("locationRestrictions") or []
+                loc = ", ".join(restrictions) if isinstance(restrictions, list) else str(restrictions)
+                if not loc:
+                    loc = "Remote - Europe"
+                if is_valid_role(title) and is_valid_location(loc):
+                    jobs.append({
+                        "title": title,
+                        "company": item.get("companyName", "Startup"),
+                        "location": loc,
+                        "country": detect_country(loc),
+                        "source": "Himalayas",
+                        "url": item.get("applicationLink") or item.get("guid", ""),
+                        "description": clean_html(item.get("description", ""))
+                    })
     except Exception as e:
-        print(f"[Arbeitnow] Errore: {e}")
+        print(f"[Himalayas] Errore: {e}")
+
+    # 2. Jobicy (Europe remote/hybrid)
+    try:
+        r = requests.get("https://jobicy.com/api/v2/remote-jobs?count=50&geo=europe", timeout=15)
+        if r.status_code == 200:
+            for item in r.json().get("jobs", []):
+                title = clean_html(item.get("jobTitle", ""))
+                loc = item.get("jobGeo", "Europe")
+                if is_valid_role(title) and is_valid_location(f"Remote - {loc}"):
+                    jobs.append({
+                        "title": title,
+                        "company": item.get("companyName", "Company"),
+                        "location": loc,
+                        "country": detect_country(loc),
+                        "source": "Jobicy (EU)",
+                        "url": item.get("url", ""),
+                        "description": clean_html(item.get("jobDescription", ""))
+                    })
+    except Exception as e:
+        print(f"[Jobicy] Errore: {e}")
+
+    # 3. Remotive (Europe/EMEA)
+    try:
+        r = requests.get("https://remotive.com/api/remote-jobs?limit=100", timeout=15)
+        if r.status_code == 200:
+            for item in r.json().get("jobs", []):
+                title = item.get("title", "")
+                loc = item.get("candidate_required_location", "")
+                if is_valid_role(title) and is_valid_location(f"Remote - {loc}"):
+                    jobs.append({
+                        "title": title,
+                        "company": item.get("company_name", "Company"),
+                        "location": loc,
+                        "country": detect_country(loc),
+                        "source": "Remotive",
+                        "url": item.get("url", ""),
+                        "description": clean_html(item.get("description", ""))
+                    })
+    except Exception as e:
+        print(f"[Remotive] Errore: {e}")
+
     return jobs
 
 
@@ -293,7 +439,7 @@ def fetch_adzuna() -> list[dict]:
     return jobs
 
 
-def deduplicate_and_balance(raw_jobs: list[dict], target_pool: int = 220, max_per_company: int = 8) -> list[dict]:
+def deduplicate_and_balance(raw_jobs: list[dict], target_pool: int = 240, max_per_company: int = 10) -> list[dict]:
     seen = set()
     company_counts = defaultdict(int)
     by_source = defaultdict(list)
@@ -313,7 +459,7 @@ def deduplicate_and_balance(raw_jobs: list[dict], target_pool: int = 220, max_pe
         job["id"] = make_id(job["title"], job["company"], job["url"])
         by_source[job["source"]].append(job)
 
-    # Distribuisce le offerte a rotazione tra tutte le fonti
+    # Distribuisce le offerte a rotazione tra tutte le fonti e startup
     balanced = []
     sources = list(by_source.keys())
     idx = 0
@@ -331,6 +477,54 @@ def deduplicate_and_balance(raw_jobs: list[dict], target_pool: int = 220, max_pe
     return balanced
 
 
+def resolve_gemini_model(client) -> str:
+    discovered = []
+    try:
+        for m in client.models.list():
+            name = (getattr(m, "name", "") or "").replace("models/", "")
+            low = name.lower()
+            if "gemini" in low and "flash" in low:
+                if not any(skip in low for skip in ["image", "audio", "tts", "thinking"]):
+                    discovered.append(name)
+    except Exception as e:
+        print(f"[Gemini list models] Errore: {e}")
+
+    priority = [
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-2.0-flash-001",
+        "gemini-flash-latest",
+        "gemini-1.5-flash",
+        "gemini-1.5-flash-latest"
+    ]
+    candidates = []
+    for p in priority:
+        for d in discovered:
+            if (d == p or d.startswith(p)) and d not in candidates:
+                candidates.append(d)
+    for d in discovered:
+        if d not in candidates:
+            candidates.append(d)
+    for p in priority:
+        if p not in candidates:
+            candidates.append(p)
+
+    for model_name in candidates:
+        try:
+            ping = client.models.generate_content(
+                model=model_name,
+                contents="Reply OK",
+                config=types.GenerateContentConfig(max_output_tokens=5, temperature=0.0)
+            )
+            if ping and ping.text:
+                print(f"[Gemini] Modello attivo trovato: {model_name}")
+                return model_name
+        except Exception as e:
+            print(f"[Gemini ping {model_name}] Non disponibile: {str(e)[:70]}")
+
+    return "gemini-2.0-flash"
+
+
 def score_with_gemini(jobs: list[dict], profile: dict) -> list[dict]:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not jobs:
@@ -338,6 +532,7 @@ def score_with_gemini(jobs: list[dict], profile: dict) -> list[dict]:
         return jobs
 
     client = genai.Client(api_key=api_key)
+    active_model = resolve_gemini_model(client)
     scored_jobs = []
     batch_size = 20
 
@@ -375,14 +570,14 @@ Return a JSON list with one object per job using this exact schema:
     "reason": "Breve frase in italiano (max 15 parole) sul perché il ruolo è adatto al profilo."
   }}
 ]
-Set keep=false if the role requires fluent Dutch or French, requires >4 years of experience, is located outside Europe/Benelux, or is unrelated to business/strategy/operations/tech/finance analysis.
+Set keep=false if the role requires fluent Dutch or French, requires >4 years of experience, is located outside Europe/Benelux, or is completely unrelated to business/strategy/operations/tech/finance analysis.
 """
         success = False
         last_error = ""
         for attempt in range(2):
             try:
                 response = client.models.generate_content(
-                    model="gemini-2.5-flash",
+                    model=active_model,
                     contents=prompt,
                     config=types.GenerateContentConfig(
                         response_mime_type="application/json",
@@ -394,7 +589,7 @@ Set keep=false if the role requires fluent Dutch or French, requires >4 years of
 
                 for idx, job in enumerate(batch):
                     verdict = res_map.get(idx)
-                    if verdict and verdict.get("keep") and verdict.get("score", 0) >= 60:
+                    if verdict and verdict.get("keep") and verdict.get("score", 0) >= 55:
                         scored_jobs.append({
                             "id": job["id"],
                             "title": job["title"],
@@ -424,7 +619,7 @@ Set keep=false if the role requires fluent Dutch or French, requires >4 years of
                     "source": job["source"],
                     "url": job["url"],
                     "score": 65,
-                    "reason": f"Pre-filtrato junior/mid (AI non disponibile: {last_error[:45]})"
+                    "reason": f"Pre-filtrato junior/mid (AI: {last_error[:45]})"
                 })
         time.sleep(4)
 
@@ -440,12 +635,15 @@ def main():
     raw_jobs.extend(fetch_greenhouse())
     raw_jobs.extend(fetch_lever())
     raw_jobs.extend(fetch_ashby())
+    raw_jobs.extend(fetch_recruitee())
+    raw_jobs.extend(fetch_smartrecruiters())
     raw_jobs.extend(fetch_arbeitnow())
+    raw_jobs.extend(fetch_european_startup_apis())
     raw_jobs.extend(fetch_jooble())
     raw_jobs.extend(fetch_adzuna())
 
     print(f"Offerte junior/mid Benelux raccolte: {len(raw_jobs)}")
-    balanced_jobs = deduplicate_and_balance(raw_jobs, target_pool=220, max_per_company=8)
+    balanced_jobs = deduplicate_and_balance(raw_jobs, target_pool=240, max_per_company=10)
     print(f"Offerte bilanciate inviate a Gemini: {len(balanced_jobs)}")
 
     final_jobs = score_with_gemini(balanced_jobs, profile)
