@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-21 07:55 UTC",
-  "total_count": 48,
+  "updated_at": "2026-12-22 07:42 UTC",
+  "total_count": 38,
   "jobs": [
     {
-      "id": "11128e333a13",
-      "title": "Financial Strategy Analyst",
-      "company": "Tiqets",
-      "location": "Binnenstad, Amsterdam",
+      "id": "72d2e61f47a8",
+      "title": "Emir / Mifir Transformation Business Analyst",
+      "company": "eFinancialCareers",
+      "location": "Nederland",
       "country": "NL",
       "source": "Adzuna (NL)",
-      "url": "https://www.adzuna.nl/details/6011452153?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.nl/land/ad/5997579216?se=hFwxMNv98RGwR-gctU1baw&utm_medium=api&utm_source=a2f069bd&v=357C310C11EA22DF5FE9B8FDDFDA73309F295A64",
       "score": 90,
-      "reason": "Perfetto per le competenze in modellazione finanziaria, strategia e Python."
+      "reason": "Ottimo match con le competenze in ambito finanziario e trasformazione tecnologica."
     },
     {
       "id": "7cba2d841837",
@@ -22,7 +22,7 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5882723439?utm_medium=api&utm_source=a2f069bd",
       "score": 90,
-      "reason": "Ottimo allineamento con il background in IT strategy, finanza e gestione progetti."
+      "reason": "Perfetto allineamento con UAT, IT delivery e settore finanziario."
     },
     {
       "id": "48373b31f15d",
@@ -33,29 +33,40 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5826658183?utm_medium=api&utm_source=a2f069bd",
       "score": 90,
-      "reason": "Perfetto per il background in pagamenti e consulenza finanziaria."
+      "reason": "Perfetto per il background in finanza, pagamenti e consulenza IT."
     },
     {
-      "id": "3cb5e9f8de83",
-      "title": "Business Analyst",
-      "company": "Walter Welton",
-      "location": "België",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5343864486?utm_medium=api&utm_source=a2f069bd",
-      "score": 88,
-      "reason": "Ideale per il profilo junior in ambito fintech e analisi di business."
-    },
-    {
-      "id": "8e2cf2e85802",
-      "title": "Business Informatie Analist Backend Platform",
-      "company": "Univé",
-      "location": "Assen, Drenthe, Nederland",
+      "id": "608ec66bd925",
+      "title": "Category Management - Future Leaders Graduate Program",
+      "company": "Teampicnic",
+      "location": "Amsterdam",
       "country": "NL",
       "source": "Arbeitnow",
-      "url": "https://www.arbeitnow.nl/jobs/companies/unive/business-informatie-analist-backend-platform-assen-457663",
+      "url": "https://www.arbeitnow.nl/jobs/companies/teampicnic/category-management-future-leaders-graduate-program-amsterdam-405857",
       "score": 85,
-      "reason": "Ottimo match per competenze in analisi dati, processi IT e metodologia Agile."
+      "reason": "Ideale per il background in management, analisi quantitativa e strategia commerciale."
+    },
+    {
+      "id": "77b82d76844b",
+      "title": "Junior Business Data Analyst",
+      "company": "Cefetra Group BV",
+      "location": "Alkmaar, Noord-Holland, Netherlands",
+      "country": "NL",
+      "source": "Arbeitnow",
+      "url": "https://www.arbeitnow.nl/jobs/companies/cefetra-group-bv/junior-business-data-analyst-alkmaar-83932",
+      "score": 85,
+      "reason": "Perfetto connubio tra analisi dati, processi aziendali e commercio internazionale."
+    },
+    {
+      "id": "2df39983f696",
+      "title": "Treasury Analyst",
+      "company": "Van Oord",
+      "location": "Rotterdam, Zuid-Holland",
+      "country": "NL",
+      "source": "Adzuna (NL)",
+      "url": "https://www.adzuna.nl/details/6006116273?utm_medium=api&utm_source=a2f069bd",
+      "score": 85,
+      "reason": "Perfetto per il background in finanza e modellazione finanziaria."
     },
     {
       "id": "61e07c383c22",
@@ -66,18 +77,7 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5981920197?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Ruolo di Business Analyst perfetto per competenze in trasformazione digitale e strategia."
-    },
-    {
-      "id": "2d6041873e8b",
-      "title": "Business Analyst",
-      "company": "EUROPEAN DYNAMICS",
-      "location": "België",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5972987836?utm_medium=api&utm_source=a2f069bd",
-      "score": 85,
-      "reason": "Business Analyst in ambito IT, perfettamente allineato con le competenze tecniche richieste."
+      "reason": "Ruolo ideale per trasformazione digitale e strategia aziendale."
     },
     {
       "id": "b1d80239deea",
@@ -88,18 +88,18 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5895307338?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Perfetto per il background in business analysis e consulenza digitale."
+      "reason": "Perfetto per il livello di esperienza e il focus consulenziale."
     },
     {
-      "id": "215135be502e",
-      "title": "Internal Control Specialist, Technology Risk",
-      "company": "Adyen",
-      "location": "Amsterdam",
-      "country": "NL",
-      "source": "Greenhouse (Adyen)",
-      "url": "https://job-boards.greenhouse.io/adyen/jobs/8232621",
+      "id": "42af5d37af61",
+      "title": "Inetum - Business Analyst",
+      "company": "Inetum",
+      "location": "Mechelen",
+      "country": "BE",
+      "source": "Adzuna (BE)",
+      "url": "https://www.adzuna.be/details/5985349451?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Ideale per competenze in IT strategy, governance e risk management."
+      "reason": "Ruolo di Business Analyst perfettamente allineato con il background accademico e professionale."
     },
     {
       "id": "a8325c0c4403",
@@ -110,18 +110,7 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5996776623?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Ottima opportunità di consulenza in linea con il profilo analitico."
-    },
-    {
-      "id": "05df5c1575f2",
-      "title": "Business Analyst",
-      "company": "Robert Walters",
-      "location": "Antwerpen, Antwerpen (Provincie)",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5997952113?utm_medium=api&utm_source=a2f069bd",
-      "score": 85,
-      "reason": "Ottimo allineamento con le competenze in analisi dati, strategia e ottimizzazione dei processi."
+      "reason": "Ottima opportunità di consulenza in linea con le competenze di analisi."
     },
     {
       "id": "c6f3356aa1da",
@@ -132,40 +121,29 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5887821462?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Ideale per le competenze in ITIL, governance e gestione del rischio tecnologico."
+      "reason": "Competenze in IT risk e regolamentazione finanziaria molto pertinenti."
     },
     {
-      "id": "3e18fa760a2d",
-      "title": "People Insights Analyst",
-      "company": "Just Eat Takeaway.com",
-      "location": "Amsterdam, Noord-Holland",
-      "country": "NL",
-      "source": "Adzuna (NL)",
-      "url": "https://www.adzuna.nl/land/ad/6009588340?se=WvFFtRP98RGDYYfaVJH30w&utm_medium=api&utm_source=a2f069bd&v=34B6F29AA3DAC1E201566DF51F13A0110937EF5F",
-      "score": 85,
-      "reason": "Perfetto per le competenze in analisi dati, Power BI e HR analytics."
-    },
-    {
-      "id": "56a36e581da9",
+      "id": "aaa0c962bc3d",
       "title": "Business Analyst",
-      "company": "PricewaterhouseCoopers",
+      "company": "Black Pen Recruitment",
       "location": "België",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5911621502?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/details/5856503441?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Ottima opportunità in consulenza IT, perfettamente in linea con il profilo."
+      "reason": "Ruolo internazionale in ambito IT, perfettamente in linea con il profilo."
     },
     {
-      "id": "20de5c321d47",
-      "title": "EMIR / MiFIR Transformation Business Analyst",
-      "company": "G MASS",
-      "location": "Amsterdam, Noord-Holland",
-      "country": "NL",
-      "source": "Adzuna (NL)",
-      "url": "https://www.adzuna.nl/details/5908534778?utm_medium=api&utm_source=a2f069bd",
+      "id": "3cb5e9f8de83",
+      "title": "Business Analyst",
+      "company": "Walter Welton",
+      "location": "België",
+      "country": "BE",
+      "source": "Adzuna (BE)",
+      "url": "https://www.adzuna.be/details/5343864486?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Perfetto per le competenze in analisi finanziaria e trasformazione tecnologica."
+      "reason": "Ottimo match con il settore FinTech e l'esperienza in analisi."
     },
     {
       "id": "97be17fae8c5",
@@ -176,7 +154,18 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5889442330?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Ottima opportunità per applicare competenze IT e finanziarie in ambito fraud."
+      "reason": "Competenze in governance e trasformazione finanziaria molto rilevanti."
+    },
+    {
+      "id": "41cd016cb221",
+      "title": "Business Analyst",
+      "company": "Akkodis",
+      "location": "Evere, Brussel Hoofdstad",
+      "country": "BE",
+      "source": "Adzuna (BE)",
+      "url": "https://www.adzuna.be/details/5360306401?utm_medium=api&utm_source=a2f069bd",
+      "score": 85,
+      "reason": "Ruolo di Business Analyst standard perfettamente in linea con il profilo."
     },
     {
       "id": "50af3bf04d0d",
@@ -187,40 +176,7 @@
       "source": "Adzuna (BE)",
       "url": "https://www.adzuna.be/details/5781575857?utm_medium=api&utm_source=a2f069bd",
       "score": 85,
-      "reason": "Ottimo match per l'esperienza in ambito assicurativo e gestione progetti."
-    },
-    {
-      "id": "e6bd3f2f8802",
-      "title": "Business Analyst - Brussels",
-      "company": "Wonka AI",
-      "location": "Brussel, Brussel Hoofdstad",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5814706679?utm_medium=api&utm_source=a2f069bd",
-      "score": 85,
-      "reason": "Ottimo ruolo in ambito AI e automazione processi per profilo junior."
-    },
-    {
-      "id": "003eee62e8d4",
-      "title": "Business Analyst Intern",
-      "company": "Wonka AI",
-      "location": "Brussel, Brussel Hoofdstad",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5805518160?utm_medium=api&utm_source=a2f069bd",
-      "score": 85,
-      "reason": "Ottimo stage in ambito AI per consolidare le competenze analitiche."
-    },
-    {
-      "id": "41cd016cb221",
-      "title": "Business Analyst",
-      "company": "Akkodis",
-      "location": "Evere, Brussel Hoofdstad",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5360306401?utm_medium=api&utm_source=a2f069bd",
-      "score": 82,
-      "reason": "Ruolo classico di business analyst ben allineato con il profilo tecnico."
+      "reason": "Ottimo allineamento con le competenze in business analysis e gestione processi digitali."
     },
     {
       "id": "8cb8dda2edf3",
@@ -231,18 +187,7 @@
       "source": "Recruitee (Dyflexis)",
       "url": "https://career.dyflexis.com/o/implementation-consultant",
       "score": 80,
-      "reason": "Perfetto per il profilo: implementazione software, gestione clienti e approccio Agile."
-    },
-    {
-      "id": "2c8991305b69",
-      "title": "SAP Logistics & Operations Functional Analyst",
-      "company": "LGA IT",
-      "location": "Gent",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/land/ad/6003062146?se=nFr0tRP98RGDYYfaVJH30w&utm_medium=api&utm_source=a2f069bd&v=8BAB52BEFE160563D1A35416259949939A1E586D",
-      "score": 80,
-      "reason": "Analisi funzionale SAP ideale per chi ha esperienza in IT strategy e processi."
+      "reason": "Perfetto per il profilo grazie all'esperienza in ITIL, Agile e gestione implementazioni."
     },
     {
       "id": "69a10a687656",
@@ -253,7 +198,7 @@
       "source": "Greenhouse (Adyen)",
       "url": "https://job-boards.greenhouse.io/adyen/jobs/8232627",
       "score": 80,
-      "reason": "Controllo interno e rischi finanziari in linea con il background in FinOps."
+      "reason": "Competenze in IT strategy e governance ideali per il controllo interno finanziario."
     },
     {
       "id": "a782a973c987",
@@ -264,84 +209,84 @@
       "source": "Greenhouse (Adyen)",
       "url": "https://job-boards.greenhouse.io/adyen/jobs/8371001",
       "score": 80,
+      "reason": "Solida corrispondenza con il background in IT governance e gestione rischi."
+    },
+    {
+      "id": "215135be502e",
+      "title": "Internal Control Specialist, Technology Risk",
+      "company": "Adyen",
+      "location": "Amsterdam",
+      "country": "NL",
+      "source": "Greenhouse (Adyen)",
+      "url": "https://job-boards.greenhouse.io/adyen/jobs/8232621",
+      "score": 80,
       "reason": "Ottimo allineamento con il background in IT strategy e risk management."
     },
     {
-      "id": "42af5d37af61",
-      "title": "Inetum - Business Analyst",
-      "company": "Inetum",
-      "location": "Mechelen",
+      "id": "888b35e20423",
+      "title": "Data/Business Analyst: AI implementatie",
+      "company": "LGA IT",
+      "location": "Kortrijk",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5985349451?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/land/ad/6003926593?se=Po3NMNv98RGwR-gctU1baw&utm_medium=api&utm_source=a2f069bd&v=C084F703A8B4C65412DC55494F1E978814DCC028",
       "score": 80,
-      "reason": "Ruolo di business analyst perfettamente allineato con il background accademico."
+      "reason": "Ottimo match per le competenze in data analysis e AI."
     },
     {
-      "id": "d9f0795a77c7",
-      "title": "EMIR / MiFIR Transformation Business Analyst",
-      "company": "eFinancialCareers",
-      "location": "Nederland",
-      "country": "NL",
-      "source": "Adzuna (NL)",
-      "url": "https://www.adzuna.nl/land/ad/6003644357?se=WvFFtRP98RGDYYfaVJH30w&utm_medium=api&utm_source=a2f069bd&v=216D6AFF97295A9A7453E42BF358ABE130E0F523",
-      "score": 80,
-      "reason": "Perfetto per il background in IT strategy e regolamentazione finanziaria."
-    },
-    {
-      "id": "02f740e56629",
+      "id": "2d6041873e8b",
       "title": "Business Analyst",
-      "company": "TELEKOM HELLENIC BUSINESS SOLUTIONS SA",
+      "company": "EUROPEAN DYNAMICS",
       "location": "België",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5993471417?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/details/5972987836?utm_medium=api&utm_source=a2f069bd",
       "score": 80,
-      "reason": "Ottima corrispondenza con le competenze in IT, BI e gestione dei servizi."
+      "reason": "Ottimo fit per le competenze tecniche e analitiche richieste."
     },
     {
-      "id": "aaa0c962bc3d",
+      "id": "05df5c1575f2",
       "title": "Business Analyst",
-      "company": "Black Pen Recruitment",
+      "company": "Robert Walters",
+      "location": "Antwerpen, Antwerpen (Provincie)",
+      "country": "BE",
+      "source": "Adzuna (BE)",
+      "url": "https://www.adzuna.be/details/5997952113?utm_medium=api&utm_source=a2f069bd",
+      "score": 80,
+      "reason": "Forte enfasi su dati e performance commerciale, ideale per il profilo."
+    },
+    {
+      "id": "6c5149fc49b9",
+      "title": "Business Analyst",
+      "company": "AXA Partners",
       "location": "België",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5856503441?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/details/5996456055?utm_medium=api&utm_source=a2f069bd",
       "score": 80,
-      "reason": "Ottimo allineamento con il background in IT e consulenza internazionale."
+      "reason": "Ruolo di Business Analyst coerente con il background in gestione e IT."
     },
     {
-      "id": "d28a8304b1fa",
-      "title": "Business Analyst Intern",
-      "company": "AppTweak",
+      "id": "56a36e581da9",
+      "title": "Business Analyst",
+      "company": "PricewaterhouseCoopers",
       "location": "België",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/6009735821?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/details/5911621502?utm_medium=api&utm_source=a2f069bd",
       "score": 80,
-      "reason": "Ottimo stage per consolidare le competenze in Revenue Operations e analisi dati."
+      "reason": "Ruolo di consulenza IT in linea con le competenze di analisi."
     },
     {
-      "id": "097938789b8e",
-      "title": "Satellit - IT Business Analyst",
-      "company": "Satellit",
-      "location": "Brussel, Brussel Hoofdstad",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5994416171?utm_medium=api&utm_source=a2f069bd",
-      "score": 80,
-      "reason": "Ruolo di analisi IT ben allineato con le competenze di governance."
-    },
-    {
-      "id": "1c475685a2e9",
-      "title": "BE - Business and Functional Analyst",
-      "company": "Collaboration Betters The World",
+      "id": "f39f1b782d27",
+      "title": "Business Analyst (M/F)",
+      "company": "Scalian",
       "location": "België",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/4744503380?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/details/5990314131?utm_medium=api&utm_source=a2f069bd",
       "score": 80,
-      "reason": "Ottima società di consulenza tecnologica adatta al profilo junior."
+      "reason": "Solida corrispondenza con le competenze in analisi dei processi e stakeholder management."
     },
     {
       "id": "a2e9c2718d85",
@@ -352,7 +297,7 @@
       "source": "Greenhouse (Adyen)",
       "url": "https://job-boards.greenhouse.io/adyen/jobs/8352419",
       "score": 75,
-      "reason": "Ruolo operativo in fintech che valorizza le competenze in analisi dati e processi."
+      "reason": "Ottimo allineamento con il background in finanza e operazioni in ambito fintech."
     },
     {
       "id": "041d54bf86a1",
@@ -363,18 +308,18 @@
       "source": "Jooble (ev.careers)",
       "url": "https://jooble.org/jdp/-6895547106791853751",
       "score": 75,
-      "reason": "Supporto operativo alle vendite che sfrutta le competenze in analisi e processi."
+      "reason": "Ottimo match per le competenze in Sales Operations e analisi dati."
     },
     {
-      "id": "765d2e7c6e52",
-      "title": "IT Specialist Backend Platform",
-      "company": "Univé",
-      "location": "Assen, Drenthe, Nederland",
-      "country": "NL",
-      "source": "Arbeitnow",
-      "url": "https://www.arbeitnow.nl/jobs/companies/unive/it-specialist-backend-platform-assen-100838",
+      "id": "72380096cd78",
+      "title": "SAP Logistics & Operations Functional Analyst",
+      "company": "LGA IT",
+      "location": "Gent",
+      "country": "BE",
+      "source": "Adzuna (BE)",
+      "url": "https://www.adzuna.be/land/ad/6003062146?se=Po3NMNv98RGwR-gctU1baw&utm_medium=api&utm_source=a2f069bd&v=8BAB52BEFE160563D1A35416259949939A1E586D",
       "score": 75,
-      "reason": "Ruolo IT backend che richiede competenze di gestione applicativa e stakeholder."
+      "reason": "Coerente con le competenze in analisi funzionale e processi aziendali."
     },
     {
       "id": "154171cbb535",
@@ -385,62 +330,40 @@
       "source": "Arbeitnow",
       "url": "https://www.arbeitnow.nl/jobs/companies/dura-vermeer/hr-innovatie-en-data-specialist-rotterdam-479368",
       "score": 75,
-      "reason": "Analisi dati HR e innovazione IT in linea con le competenze tecniche."
+      "reason": "Allineato con l'esperienza in IT governance e analisi dati."
     },
     {
-      "id": "acca377482aa",
-      "title": "Business Analyst",
-      "company": "SMT Africa N.V.",
-      "location": "België",
-      "country": "BE",
-      "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5971839186?utm_medium=api&utm_source=a2f069bd",
-      "score": 75,
-      "reason": "Ruolo di business analyst coerente con le competenze finanziarie e gestionali."
-    },
-    {
-      "id": "2df39983f696",
-      "title": "Treasury Analyst",
-      "company": "Van Oord",
-      "location": "Rotterdam, Zuid-Holland",
+      "id": "e9c29553ba46",
+      "title": "Business Analyst - Strategy",
+      "company": "KYP Holding",
+      "location": "Nederland",
       "country": "NL",
       "source": "Adzuna (NL)",
-      "url": "https://www.adzuna.nl/details/6006116273?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.nl/details/5999978768?utm_medium=api&utm_source=a2f069bd",
       "score": 75,
-      "reason": "Ottimo match per le competenze in modellazione finanziaria e analisi."
+      "reason": "Ruolo di business analysis coerente con il background strategico."
     },
     {
-      "id": "b30ae06bc750",
-      "title": "Product Specialist",
-      "company": "Robin Radar",
-      "location": "Delft",
-      "country": "NL",
-      "source": "Arbeitnow",
-      "url": "https://www.arbeitnow.nl/jobs/companies/robin-radar/product-specialist-the-hague-310112",
-      "score": 75,
-      "reason": "Ruolo versatile che sfrutta le competenze in analisi dati e prodotto."
-    },
-    {
-      "id": "a79c831c74a4",
-      "title": "Graduate Trading Investigations Analyst",
-      "company": "Davinciderivatives",
-      "location": "Amsterdam",
-      "country": "NL",
-      "source": "Arbeitnow",
-      "url": "https://www.arbeitnow.nl/jobs/companies/davinciderivatives/graduate-trading-investigations-analyst-amsterdam-27256",
-      "score": 75,
-      "reason": "Ruolo junior ideale per applicare competenze analitiche in un contesto finanziario dinamico."
-    },
-    {
-      "id": "f39f1b782d27",
-      "title": "Business Analyst (M/F)",
-      "company": "Scalian",
+      "id": "d28a8304b1fa",
+      "title": "Business Analyst Intern",
+      "company": "AppTweak",
       "location": "België",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/5990314131?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/details/6009735821?utm_medium=api&utm_source=a2f069bd",
       "score": 75,
-      "reason": "Buona opportunità per applicare analisi di processo in ambito industriale."
+      "reason": "Ruolo di stage adatto per consolidare le competenze di Revenue Operations."
+    },
+    {
+      "id": "097938789b8e",
+      "title": "Satellit - IT Business Analyst",
+      "company": "Satellit",
+      "location": "Brussel, Brussel Hoofdstad",
+      "country": "BE",
+      "source": "Adzuna (BE)",
+      "url": "https://www.adzuna.be/details/5994416171?utm_medium=api&utm_source=a2f069bd",
+      "score": 75,
+      "reason": "Buona opportunità per applicare competenze di governance e analisi documentale."
     },
     {
       "id": "c486ea45ce79",
@@ -451,18 +374,18 @@
       "source": "Greenhouse (Catawiki)",
       "url": "https://job-boards.greenhouse.io/catawiki/jobs/8280727",
       "score": 70,
-      "reason": "Analisi fiscale e finanziaria in linea con il background accademico e le competenze Excel."
+      "reason": "Ruolo analitico coerente con le competenze in modellazione finanziaria e gestione dati."
     },
     {
-      "id": "997abf4d897f",
-      "title": "HR Business Partner - Operations",
-      "company": "Adyen",
-      "location": "Amsterdam",
+      "id": "0d1707a94347",
+      "title": "HR Operations Specialist",
+      "company": "Robin Radar",
+      "location": "Delft",
       "country": "NL",
-      "source": "Greenhouse (Adyen)",
-      "url": "https://job-boards.greenhouse.io/adyen/jobs/8456320",
+      "source": "Arbeitnow",
+      "url": "https://www.arbeitnow.nl/jobs/companies/robin-radar/hr-operations-specialist-the-hague-420840",
       "score": 70,
-      "reason": "Ruolo HR orientato alle operations, adatto per chi ha background in management."
+      "reason": "Esperienza in processi operativi e gestione dati applicabile alle HR operations."
     },
     {
       "id": "6dcff48c80dd",
@@ -473,40 +396,18 @@
       "source": "Greenhouse (Adyen)",
       "url": "https://job-boards.greenhouse.io/adyen/jobs/8346680",
       "score": 70,
-      "reason": "Interessante per l'intersezione tra strategia legale e competenze tecniche."
+      "reason": "Ruolo strategico adatto alle competenze di gestione e innovazione."
     },
     {
-      "id": "352d1c3a83d4",
-      "title": "Financial Data Sales Associate, EMEA",
-      "company": "Databento",
-      "location": "Amsterdam, North Holland, Netherlands",
-      "country": "NL",
-      "source": "Arbeitnow",
-      "url": "https://www.arbeitnow.nl/jobs/companies/databento/financial-data-sales-associate-emea-amsterdam-72174",
-      "score": 70,
-      "reason": "Buon match per le competenze in analisi dati e finanza."
-    },
-    {
-      "id": "3a8b740137e0",
-      "title": "Business Controller - Passage",
-      "company": "Dnata",
-      "location": "Amsterdam, Noord-Holland",
-      "country": "NL",
-      "source": "Adzuna (NL)",
-      "url": "https://www.adzuna.nl/land/ad/5991430573?se=WvFFtRP98RGDYYfaVJH30w&utm_medium=api&utm_source=a2f069bd&v=5F344A0389831A27DDD39AB2CEB85808B04A4B71",
-      "score": 70,
-      "reason": "Le competenze in modellazione finanziaria e controllo sono ben allineate al ruolo."
-    },
-    {
-      "id": "d558bf879e71",
-      "title": "Operations Analyst",
-      "company": "Booz Allen Hamilton",
+      "id": "acca377482aa",
+      "title": "Business Analyst",
+      "company": "SMT Africa N.V.",
       "location": "België",
       "country": "BE",
       "source": "Adzuna (BE)",
-      "url": "https://www.adzuna.be/details/6011397800?utm_medium=api&utm_source=a2f069bd",
+      "url": "https://www.adzuna.be/details/5971839186?utm_medium=api&utm_source=a2f069bd",
       "score": 70,
-      "reason": "Ruolo analitico coerente con le competenze di modellazione e analisi dati."
+      "reason": "Buona opportunità per applicare competenze finanziarie e analitiche."
     },
     {
       "id": "fe1f175e9129",
@@ -517,18 +418,7 @@
       "source": "Greenhouse (Elastic)",
       "url": "https://jobs.elastic.co/jobs?gh_jid=8303381&gh_jid=8303381",
       "score": 65,
-      "reason": "Ruolo commerciale in ambito tech adatto a chi ha esperienza in B2B e strategia."
-    },
-    {
-      "id": "0f663a26fbb4",
-      "title": "SAR Image Annotation Consultant",
-      "company": "ICEYE",
-      "location": "Europe",
-      "country": "EU",
-      "source": "Jobicy (EU)",
-      "url": "https://jobicy.com/jobs/163438-sar-image-annotation-consultant",
-      "score": 60,
-      "reason": "Ruolo di consulenza tecnica adatto per un profilo junior con competenze analitiche."
+      "reason": "Esperienza in IT strategy utile per un ruolo di vendita in ambito sicurezza."
     }
   ]
 }
